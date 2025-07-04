@@ -3,7 +3,8 @@ import {
 
 } from "react-router";
 import RootLayouts from "../Layouts/RootLayouts";
-import Home from "../Pages/Home";
+import Home from "../Pages/Home/Home";
+
 
 
 const router = createBrowserRouter([
