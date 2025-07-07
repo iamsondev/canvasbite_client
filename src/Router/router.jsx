@@ -19,6 +19,9 @@ const router = createBrowserRouter([
         Component:Home
       },
       {
+        path:'allFoodPage'
+      },
+      {
         path:'register',
         Component:Register
       },
