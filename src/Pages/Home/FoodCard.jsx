@@ -1,7 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const FoodCard = ({ food }) => {
   const {
+    _id,
     foodName,
     price,
     foodImage,
@@ -28,9 +30,9 @@ const FoodCard = ({ food }) => {
           <span>Available: <strong>{quantity}</strong></span>
         </div>
 
-        <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition-colors duration-300">
+       <Link to={`/foodCardDetails/${_id}`}> <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition-colors duration-300">
           View Details
-        </button>
+        </button></Link>
       </div>
     </div>
   );
