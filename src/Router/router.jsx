@@ -9,6 +9,7 @@ import Login from "../Shared/Login";
 import GalleryPage from "../Shared/GalleryPage";
 import AllFoodPage from "../Shared/AllFoodPage"
 import AddFood from "../Pages/Owner/AddFood";
+import axios from "axios";
 
 
 
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
     children:[
       {
         index:true,
+        loader: ()=> axios(`${import.meta.env.VITE_API_URL}/foods`),
         Component:Home
       },
       {

@@ -1,14 +1,42 @@
-import React from 'react';
+import React, { use } from 'react';
+import { AuthContext } from '../Context/AuthContext';
+import axios from 'axios';
+import { useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const AddFood = () => {
-
+  const navigate = useNavigate();
+  const { user } = use(AuthContext);
   const handleAddFood = e => {
     e.preventDefault();
     const form = e.target;
 
     const formData = new FormData(form)
     const newFood = Object.fromEntries(formData.entries())
-    console.log(newFood) 
+    newFood.addedByName = user?.name
+    newFood.addedByEmail = user?.email
+
+    newFood.likedBy = []
+    // save food data
+    axios.post(`${import.meta.env.VITE_API_URL}/add-food`, newFood).then(data => {
+      console.log(data)
+      Swal.fire({
+        position: "top-end",
+        icon: "success",
+        title: "Your work has been saved",
+        showConfirmButton: false,
+        timer: 1500
+      });
+
+    })
+      .catch(error => {
+        console.log(error)
+      })
+      navigate('/')
+
+    console.log(newFood)
+
+
   }
   return (
     <div>
