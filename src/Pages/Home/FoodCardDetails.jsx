@@ -64,7 +64,7 @@ const FoodCardDetails = () => {
                 <span className="text-green-600 text-xl font-bold">${parseFloat(price).toFixed(2)}</span>
               </li>
               <li>
-                <span className="font-semibold text-gray-900">Purchase Count:</span> {purchaseCount}
+                <span className="font-semibold text-gray-900">Purchase Count:</span> {purchaseCount.length}
               </li>
             </ul>
           </div>

@@ -11,6 +11,7 @@ import AllFoodPage from "../Shared/AllFoodPage"
 import AddFood from "../Pages/Owner/AddFood";
 import axios from "axios";
 import FoodCardDetails from "../Pages/Home/FoodCardDetails";
+import MyAddedFood from "../Pages/Owner/MyAddedFood";
 
 
 
@@ -33,10 +34,7 @@ const router = createBrowserRouter([
         path: 'gallery',
         Component: GalleryPage
       },
-      {
-        path: 'addFood',
-        Component: AddFood
-      },
+      
       {
         path: '/foodCardDetails/:id',
         loader: async ({ params }) => {
@@ -44,6 +42,15 @@ const router = createBrowserRouter([
           return res.data; 
         },
         Component:FoodCardDetails
+      },
+      {
+        path: 'addFood',
+        Component: AddFood
+      },
+      {
+        path:'my-added-food',
+        loader:() => axios(`${import.meta.env.VITE_API_URL}/foods`),
+        Component:MyAddedFood
       },
       {
         path: 'register',
