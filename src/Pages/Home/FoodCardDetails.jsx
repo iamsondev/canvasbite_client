@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { useLoaderData, useNavigate } from 'react-router'; // react-router-dom instead of 'react-router'
+import { useLoaderData, useNavigate } from 'react-router'; 
 import { AuthContext } from '../Context/AuthContext';
 
 const FoodCardDetails = () => {
@@ -16,16 +16,13 @@ const FoodCardDetails = () => {
     price,
     foodOrigin,
     description,
-    purchaseCount = [], // default empty array
+    purchaseCount = [],
   } = food || {};
 
-  // Purchase count is the length of purchaseCount array
   const purchaseTotal = purchaseCount.length;
 
-  // Redirect to the Food Purchase Page with the food ID
   const handlePurchase = () => {
     if (!user) {
-      // If user not logged in, redirect to login or show a toast (optional)
       alert('Please login to purchase this food.');
       return;
     }

@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
-import { useLoaderData, useNavigate } from 'react-router'; // ✅ corrected import
+import { useLoaderData, useNavigate } from 'react-router'; 
 import axios from 'axios';
-import Swal from 'sweetalert2'; // ✅ SweetAlert2
+import Swal from 'sweetalert2'; 
 import { AuthContext } from '../Pages/Context/AuthContext';
 
 const FoodPurchase = () => {
@@ -26,7 +26,7 @@ const FoodPurchase = () => {
     try {
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/purchase`, purchaseData);
       if (res.data.insertedId || res.data.success) {
-        // ✅ SweetAlert2 on success
+        
         Swal.fire({
           title: 'Purchase Successful!',
           text: `You bought ${quantity} x ${food.foodName}.`,
@@ -39,7 +39,7 @@ const FoodPurchase = () => {
       }
     } catch (error) {
       console.error('Purchase error:', error);
-      // ✅ Optional error alert
+      
       Swal.fire({
         title: 'Oops!',
         text: 'Something went wrong with your purchase.',

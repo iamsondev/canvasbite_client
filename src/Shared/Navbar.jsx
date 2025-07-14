@@ -56,7 +56,7 @@ const Navbar = () => {
             <ul tabIndex={0} className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52">
               <li><NavLink to={`/my-added-food/${user?.email}`}>My Added Foods</NavLink></li>
               <li><NavLink to="/addFood">Add Food</NavLink></li>
-              <li><NavLink to="/myOrders">My Orders</NavLink></li>
+              <li><NavLink to="/myOrder">My Orders</NavLink></li>
               <li><button onClick={handleSignOut}>Sign Out</button></li>
             </ul>
           </div>

@@ -14,6 +14,7 @@ import FoodCardDetails from "../Pages/Home/FoodCardDetails";
 import MyAddedFood from "../Pages/Owner/MyAddedFood";
 import ErrorElement from "../Shared/ErrorElement";
 import FoodPurchase from "../Shared/FoodPurchase";
+import MyOrder from "../Pages/Owner/MyOrder";
 
 
 
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
           return res.data;
         },
         Component: MyAddedFood,
+      },
+      {
+         path:'/myOrder',
+         Component:MyOrder
       },
       {
         path: 'register',
