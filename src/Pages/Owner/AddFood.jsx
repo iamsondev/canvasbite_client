@@ -14,9 +14,9 @@ const AddFood = () => {
     const formData = new FormData(form)
     const newFood = Object.fromEntries(formData.entries())
     newFood.addedByName = user?.name
-    newFood.addedByEmail = user?.email
+    newFood.email = user?.email
 
-    newFood.likedBy = []
+    newFood.purchaseCount = []
     // save food data
     axios.post(`${import.meta.env.VITE_API_URL}/add-food`, newFood).then(data => {
       console.log(data)
@@ -144,12 +144,12 @@ const AddFood = () => {
             </div>
 
             <div>
-              <label htmlFor="addedByEmail" className="block text-sm font-medium text-gray-700 mb-1">
-                Added By (Email)
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                Email
               </label>
               <input
-                id="addedByEmail"
-                name="addedByEmail"
+                id="email"
+                name="email"
                 type="email"
                 disabled
                 placeholder="user@example.com"

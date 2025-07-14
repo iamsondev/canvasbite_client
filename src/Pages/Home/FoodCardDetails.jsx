@@ -1,7 +1,9 @@
-import React from 'react';
-import { useLoaderData, useNavigate } from 'react-router';
+import React, { useContext } from 'react';
+import { useLoaderData, useNavigate } from 'react-router'; // react-router-dom instead of 'react-router'
+import { AuthContext } from '../Context/AuthContext';
 
 const FoodCardDetails = () => {
+  const { user } = useContext(AuthContext);
   const food = useLoaderData();
   const navigate = useNavigate();
 
@@ -14,11 +16,20 @@ const FoodCardDetails = () => {
     price,
     foodOrigin,
     description,
-    purchaseCount = 0,
+    purchaseCount = [], // default empty array
   } = food || {};
 
+  // Purchase count is the length of purchaseCount array
+  const purchaseTotal = purchaseCount.length;
+
+  // Redirect to the Food Purchase Page with the food ID
   const handlePurchase = () => {
-    navigate(`/purchase/${_id}`);
+    if (!user) {
+      // If user not logged in, redirect to login or show a toast (optional)
+      alert('Please login to purchase this food.');
+      return;
+    }
+    navigate(`/foodPurchase/${food._id}`);
   };
 
   return (
@@ -64,7 +75,7 @@ const FoodCardDetails = () => {
                 <span className="text-green-600 text-xl font-bold">${parseFloat(price).toFixed(2)}</span>
               </li>
               <li>
-                <span className="font-semibold text-gray-900">Purchase Count:</span> {purchaseCount.length}
+                <span className="font-semibold text-gray-900">Purchase Count:</span> {purchaseTotal}
               </li>
             </ul>
           </div>
@@ -73,7 +84,7 @@ const FoodCardDetails = () => {
             onClick={handlePurchase}
             className="w-full md:w-auto bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold py-3 px-8 rounded-lg shadow-md transition-all duration-300 hover:from-green-600 hover:to-green-700 hover:scale-105"
           >
-            Purchase Now
+            Purchase
           </button>
         </div>
       </div>

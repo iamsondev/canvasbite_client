@@ -12,6 +12,8 @@ import AddFood from "../Pages/Owner/AddFood";
 import axios from "axios";
 import FoodCardDetails from "../Pages/Home/FoodCardDetails";
 import MyAddedFood from "../Pages/Owner/MyAddedFood";
+import ErrorElement from "../Shared/ErrorElement";
+import FoodPurchase from "../Shared/FoodPurchase";
 
 
 
@@ -20,6 +22,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayouts,
+    errorElement: <ErrorElement></ErrorElement>,
     children: [
       {
         index: true,
@@ -34,23 +37,35 @@ const router = createBrowserRouter([
         path: 'gallery',
         Component: GalleryPage
       },
-      
+
       {
         path: '/foodCardDetails/:id',
         loader: async ({ params }) => {
           const res = await axios(`${import.meta.env.VITE_API_URL}/foods/${params.id}`);
-          return res.data; 
+          return res.data;
         },
-        Component:FoodCardDetails
+        Component: FoodCardDetails
       },
+      {
+        path: 'foodPurchase/:id',
+        Component: FoodPurchase,
+        loader: async ({ params }) => {
+          const res = await axios(`${import.meta.env.VITE_API_URL}/foods/${params.id}`);
+          return res.data;
+        }
+      },
+
       {
         path: 'addFood',
         Component: AddFood
       },
       {
-        path:'my-added-food',
-        loader:() => axios(`${import.meta.env.VITE_API_URL}/foods`),
-        Component:MyAddedFood
+        path: 'my-added-food/:email',
+        loader: async ({ params }) => {
+          const res = await axios(`${import.meta.env.VITE_API_URL}/my-added-food/${params.email}`);
+          return res.data;
+        },
+        Component: MyAddedFood,
       },
       {
         path: 'register',
