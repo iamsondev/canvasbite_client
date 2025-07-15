@@ -28,12 +28,10 @@ const GalleryPage = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      {/* Page Title */}
       <div className="text-center mb-10">
         <h1 className="text-4xl font-bold text-green-600">Gallery</h1>
       </div>
 
-      {/* Image Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {images.map((img, i) => (
           <img
@@ -46,7 +44,6 @@ const GalleryPage = () => {
         ))}
       </div>
 
-      {/* Lightbox */}
       {open && (
         <Lightbox
           open={open}

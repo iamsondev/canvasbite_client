@@ -1,12 +1,14 @@
 import React, { use } from 'react';
 import Lottie from 'lottie-react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import registerjson from '../assets/registerjson.json';
 import { AuthContext } from '../Pages/Context/AuthContext';
 import SocialLogin from './SocialLogin';
+import Swal from 'sweetalert2';
 
 const Register = () => {
   const {createUser} = use(AuthContext);
+  const navigate = useNavigate();
   const handleRegister = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -20,6 +22,14 @@ const Register = () => {
     createUser(email, password)
     .then(result => {
       console.log(result)
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful!',
+          text: 'Welcome back!',
+          timer: 2000,
+          showConfirmButton: false,
+        });
+        navigate('/')
     })
     .catch(error => {
       console.log(error)
