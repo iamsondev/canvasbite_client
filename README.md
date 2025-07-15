@@ -1,12 +1,29 @@
-# React + Vite
+# 🎨 CanvasBite – Modern React + Vite + Tailwind App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**CanvasBite** is a full-featured modern web application starter built with **React 19**, **Vite 7**, and **Tailwind CSS 4**, designed for speed, scalability, and clean UI. It integrates Firebase for authentication, Lottie for animations, Swiper for interactive sliders, and more.
 
-Currently, two official plugins are available:
+This project is ideal for building dynamic, responsive, and visually appealing single-page applications (SPAs).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🚀 Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Tool/Library     | Purpose                                |
+|------------------|----------------------------------------|
+| ⚛️ React 19       | Component-based UI                    |
+| ⚡ Vite 7         | Fast build tool with HMR              |
+| 🌬 Tailwind CSS 4 | Utility-first CSS framework           |
+| 🌼 DaisyUI        | Tailwind UI component library         |
+| 🔥 Firebase       | Authentication and backend services   |
+| 📦 Axios          | HTTP client for API requests          |
+| 📸 SwiperJS       | Mobile-friendly slider component      |
+| 🕒 Moment.js      | Date/time formatting                  |
+| 🔔 React Toastify | Toast notifications                   |
+| 🧩 Lottie React   | JSON-based animations                 |
+| 💡 Lightbox       | Image preview functionality           |
+| 🔁 React Router   | Client-side routing                   |
+
+---
+
+## 📁 Project Structure
+

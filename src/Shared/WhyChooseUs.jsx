@@ -12,21 +12,25 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="bg-green-100 py-16">
+    <section className="bg-gradient-to-br from-green-50 via-white to-green-100 py-20">
       <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-4xl font-bold text-green-700 mb-4">Why Choose Us</h2>
-        <p className="text-gray-700 max-w-2xl mx-auto mb-10">
-          We don’t just serve food, we deliver happiness. Here’s why thousands trust us to satisfy their cravings every day.
-        </p>
+        <div className="mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-green-700">Why Choose <span className="text-orange-500">CanvasBite</span></h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto mt-4">
+            We don’t just serve food — we deliver quality, convenience, and care. Here’s why thousands choose us every day.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white shadow-md rounded-xl p-6 flex items-start gap-4 hover:shadow-lg transition"
+              className="bg-white border-l-4 border-green-500 shadow-md hover:shadow-xl transition-all duration-300 rounded-xl p-6 flex items-start gap-4"
             >
-              <CheckCircle className="text-green-600 mt-1" size={24} />
-              <p className="text-gray-800 font-medium">{feature}</p>
+              <div className="bg-green-100 p-2 rounded-full">
+                <CheckCircle className="text-green-600" size={28} />
+              </div>
+              <p className="text-lg text-gray-800 font-semibold leading-snug">{feature}</p>
             </div>
           ))}
         </div>

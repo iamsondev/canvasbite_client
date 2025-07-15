@@ -22,10 +22,7 @@ const FoodCardDetails = () => {
   const purchaseTotal = purchaseCount.length;
 
   const handlePurchase = () => {
-    if (!user) {
-      alert('Please login to purchase this food.');
-      return;
-    }
+   
     navigate(`/foodPurchase/${food._id}`);
   };
 

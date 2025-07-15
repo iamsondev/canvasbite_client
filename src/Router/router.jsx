@@ -13,8 +13,9 @@ import axios from "axios";
 import FoodCardDetails from "../Pages/Home/FoodCardDetails";
 import MyAddedFood from "../Pages/Owner/MyAddedFood";
 import ErrorElement from "../Shared/ErrorElement";
-import FoodPurchase from "../Shared/FoodPurchase";
 import MyOrder from "../Pages/Owner/MyOrder";
+import PrivateRoute from "./PrivateRoute";
+import FoodPurchase from "../Shared/FoodPurchase";
 
 
 
@@ -49,7 +50,11 @@ const router = createBrowserRouter([
       },
       {
         path: 'foodPurchase/:id',
-        Component: FoodPurchase,
+        element:(
+          <PrivateRoute>
+                <FoodPurchase></FoodPurchase>
+          </PrivateRoute>
+        ),
         loader: async ({ params }) => {
           const res = await axios(`${import.meta.env.VITE_API_URL}/foods/${params.id}`);
           return res.data;
@@ -58,7 +63,9 @@ const router = createBrowserRouter([
 
       {
         path: 'addFood',
-        Component: AddFood
+        element:<PrivateRoute>
+             <AddFood></AddFood>
+        </PrivateRoute>
       },
       {
         path: 'my-added-food/:email',
@@ -66,11 +73,15 @@ const router = createBrowserRouter([
           const res = await axios(`${import.meta.env.VITE_API_URL}/my-added-food/${params.email}`);
           return res.data;
         },
-        Component: MyAddedFood,
+        element:<PrivateRoute>
+             <MyAddedFood></MyAddedFood>
+        </PrivateRoute>,
       },
       {
          path:'/myOrder',
-         Component:MyOrder
+         element:<PrivateRoute>
+             <MyOrder></MyOrder>
+         </PrivateRoute>
       },
       {
         path: 'register',

@@ -28,11 +28,11 @@ const MyOrder = () => {
   const handleDelete = async (id) => {
     const result = await Swal.fire({
       title: 'Are you sure?',
-      text: 'You will not be able to recover this order!',
+      text: 'This order will be permanently removed.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e3342f',
-      cancelButtonColor: '#3085d6',
+      confirmButtonColor: '#dc2626',
+      cancelButtonColor: '#6b7280',
       confirmButtonText: 'Yes, delete it!',
     });
 
@@ -53,48 +53,54 @@ const MyOrder = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-6 mt-10">
-      <h2 className="text-3xl font-bold text-center mb-8 text-green-600">My Orders</h2>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <h2 className="text-3xl font-bold text-center mb-10 text-primary">My Orders</h2>
 
       {loading ? (
-        <p className="text-center text-gray-600">Loading orders...</p>
+        <p className="text-center text-base-content opacity-70 text-lg">Loading your orders...</p>
       ) : orders.length === 0 ? (
-        <p className="text-center text-gray-600">No orders found.</p>
+        <p className="text-center text-base-content opacity-70 text-lg">No orders found.</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full bg-white rounded shadow-md">
-            <thead className="bg-green-600 text-white">
+        <div className="overflow-x-auto bg-base-100 rounded-xl shadow-md">
+          <table className="min-w-full text-sm md:text-base table-auto">
+            <thead className="bg-primary text-primary-content rounded-t-xl">
               <tr>
-                <th className="py-3 px-6 text-left font-semibold">Food Name</th>
-                <th className="py-3 px-6 text-left font-semibold">Price</th>
-                <th className="py-3 px-6 text-left font-semibold">Buyer</th>
-                <th className="py-3 px-6 text-left font-semibold">Order Date</th>
-                <th className="py-3 px-6 text-left font-semibold">Actions</th>
+                <th className="px-6 py-4 text-left font-semibold">Food Name</th>
+                <th className="px-6 py-4 text-left font-semibold">Price</th>
+                <th className="px-6 py-4 text-left font-semibold">Buyer</th>
+                <th className="px-6 py-4 text-left font-semibold">Order Date</th>
+                <th className="px-6 py-4 text-left font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {orders.map((order) => (
+              {orders.map((order, index) => (
                 <tr
                   key={order._id}
-                  className="border-b hover:bg-green-50 transition-colors"
+                  className={`border-b border-base-300 transition hover:bg-base-200 ${
+                    index % 2 === 0 ? 'bg-base-100' : 'bg-base-200'
+                  }`}
                 >
-                  <td className="py-3 px-6 text-gray-800 font-medium">{order.foodName || 'Unknown'}</td>
-                  <td className="py-3 px-6 text-gray-800 font-medium">${parseFloat(order.price || 0).toFixed(2)}</td>
-                  <td className="py-3 px-6 text-gray-800 font-medium">{order.buyerName || 'Unknown'}</td>
-                  <td className="py-3 px-6 text-gray-600 text-sm">
+                  <td className="px-6 py-4 font-medium text-base-content">
+                    {order.foodName || 'Unknown'}
+                  </td>
+                  <td className="px-6 py-4 text-base-content">
+                    ${parseFloat(order.price || 0).toFixed(2)}
+                  </td>
+                  <td className="px-6 py-4 text-base-content">{order.buyerName || 'Unknown'}</td>
+                  <td className="px-6 py-4 text-neutral-content">
                     {order.date
                       ? moment(order.date).format('MMMM Do YYYY, h:mm A')
                       : 'Unknown'}
                   </td>
-                  <td className="py-3 px-6">
+                  <td className="px-6 py-4">
                     <button
                       onClick={() => handleDelete(order._id)}
                       disabled={deletingId === order._id}
-                      className={`px-3 py-1 rounded text-white ${
+                      className={`px-4 py-2 rounded-lg font-medium text-white transition duration-200 ${
                         deletingId === order._id
-                          ? 'bg-red-300 cursor-not-allowed'
-                          : 'bg-red-500 hover:bg-red-600'
-                      } transition`}
+                          ? 'bg-error opacity-60 cursor-not-allowed'
+                          : 'bg-error hover:bg-red-600'
+                      }`}
                     >
                       {deletingId === order._id ? 'Deleting...' : 'Delete'}
                     </button>

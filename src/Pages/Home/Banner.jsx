@@ -66,7 +66,7 @@ const Banner = () => {
   };
 
   return (
-    <div className="w-full h-[70vh] md:h-[75vh] lg:h-[80vh]">
+    <div className="w-full h-[45vh] md:h-[50vh] relative">
       <Swiper
         modules={[Autoplay, Pagination, Navigation]}
         autoplay={{ delay: 4500, disableOnInteraction: false }}
@@ -78,33 +78,33 @@ const Banner = () => {
         {slides.map(({ image, title, description }, index) => (
           <SwiperSlide key={index}>
             <div
-              className="h-full w-full bg-cover bg-center bg-no-repeat relative"
+              className="h-full w-full bg-cover bg-center bg-no-repeat relative rounded-lg overflow-hidden"
               style={{ backgroundImage: `url(${image})` }}
               role="img"
               aria-label={title}
             >
-              {/* Gradient overlay for readability */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 flex items-center justify-center px-6">
-                <div className="text-white text-center max-w-3xl">
+              {/* Stronger gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/70 flex items-center justify-center px-4 md:px-10">
+                <div className="text-white text-center max-w-2xl">
                   <h1
-                    className="font-extrabold mb-5 drop-shadow-md"
+                    className="font-extrabold mb-3 drop-shadow-lg"
                     style={{
-                      fontSize: "clamp(2rem, 5vw, 3.5rem)",
+                      fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
                     }}
                   >
                     {title}
                   </h1>
                   <p
-                    className="mb-8 leading-relaxed text-lg drop-shadow-sm"
+                    className="mb-6 leading-relaxed text-sm md:text-base drop-shadow-md"
                     style={{
-                      fontSize: "clamp(1rem, 2.5vw, 1.5rem)",
+                      fontSize: "clamp(0.85rem, 2vw, 1.1rem)",
                     }}
                   >
                     {description}
                   </p>
                   <button
                     onClick={handleExploreClick}
-                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-8 md:px-10 rounded-full shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 md:px-8 rounded-full shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
                     aria-label="Explore all foods"
                   >
                     Explore All Foods
