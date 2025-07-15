@@ -62,7 +62,7 @@ const Banner = () => {
   ];
 
   const handleExploreClick = () => {
-    navigate("/all-foods");
+    navigate("/allFoodPage");
   };
 
   return (

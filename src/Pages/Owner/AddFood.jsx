@@ -41,10 +41,10 @@ const AddFood = () => {
   return (
     <div>
       <div className="max-w-4xl mx-auto p-6">
-        <h1 className="text-3xl font-bold mb-4 text-center text-white">
+        <h1 className="text-3xl font-bold mb-4 text-center text-green-400">
           Add a New Food Item
         </h1>
-        <p className="mb-8 text-center text-white">
+        <p className="mb-8 text-center text-green-600 bg-white rounded-xl px-2">
           Please fill out the form below to add a delicious new food item to our menu. Include all the details such as the name, image, category, quantity, price, and origin. Don’t forget to add a short description with ingredients and how it’s made!
         </p>
 
@@ -187,7 +187,7 @@ const AddFood = () => {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition"
+              className="w-full bg-green-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition"
             >
               Add Food
             </button>
