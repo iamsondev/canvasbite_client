@@ -4,6 +4,7 @@ import { useLoaderData } from 'react-router';
 import FoodCard from './FoodCard';
 import { Link } from 'react-router';
 import CustomerTestimonial from '../../Shared/CustomerTestimonial';
+import WhyChooseUs from '../../Shared/WhyChooseUs';
 
 const Home = () => {
   const data = useLoaderData();
@@ -40,6 +41,7 @@ const Home = () => {
         </div>
       </section>
       <CustomerTestimonial></CustomerTestimonial>
+      <WhyChooseUs></WhyChooseUs>
     </div>
   );
 };
