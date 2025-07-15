@@ -1,7 +1,10 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Pages/Context/AuthContext';
+import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
 
 const SocialLogin = () => {
+  const navigate = useNavigate();
 
   const {signInGoogle} = use (AuthContext);
 
@@ -9,6 +12,13 @@ const SocialLogin = () => {
       signInGoogle()
       .then(result => {
         console.log(result)
+         Swal.fire({
+          icon: 'success',
+          title: 'Login Successful!',
+          showConfirmButton: false,
+          timer: 2000,
+        });
+         navigate('/')
       })
       .catch(error => {
         console.log(error)
