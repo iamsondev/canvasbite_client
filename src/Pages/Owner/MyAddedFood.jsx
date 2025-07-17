@@ -4,7 +4,6 @@ import FoodCard from '../Home/FoodCard';
 
 const MyAddedFood = () => {
   const data = useLoaderData();
-  console.log("loaded food", data);
   const [foods, setFoods] = useState(data || []);
 
   return (

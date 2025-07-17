@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from 'react'; 
+import React, { useContext, useState, useEffect } from 'react';
 import { useLoaderData, useNavigate } from 'react-router';
 import axios from 'axios';
 import Swal from 'sweetalert2';
@@ -60,7 +60,10 @@ const FoodPurchase = () => {
 
     try {
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/purchase`, purchaseData);
-      if (res.data.insertedId || res.data.success) {
+      const result = res.data;
+      console.log("Purchase result:", result);
+
+      if (result.success || result.data?.insertedId) {
         Swal.fire({
           title: 'Purchase Successful!',
           text: `You bought ${quantity} x ${food.foodName}.`,
@@ -69,6 +72,13 @@ const FoodPurchase = () => {
           confirmButtonText: 'OK',
         }).then(() => {
           navigate('/');
+        });
+      } else {
+        Swal.fire({
+          title: 'Purchase Failed',
+          text: result.message || 'Something went wrong.',
+          icon: 'warning',
+          confirmButtonText: 'OK',
         });
       }
     } catch (error) {
@@ -80,6 +90,7 @@ const FoodPurchase = () => {
         confirmButtonText: 'OK',
       });
     }
+
   };
 
   return (
@@ -129,11 +140,10 @@ const FoodPurchase = () => {
             className={`w-full px-4 py-2 border rounded
                         bg-transparent
                         focus:outline-none focus:ring-2 focus:ring-primary
-                        ${
-                          isPurchaseDisabled
-                            ? 'border-gray-400 cursor-not-allowed text-gray-400 dark:text-gray-600 dark:border-gray-600'
-                            : 'border-gray-300 text-base-content dark:border-gray-700 dark:text-gray-100'
-                        }`}
+                        ${isPurchaseDisabled
+                ? 'border-gray-400 cursor-not-allowed text-gray-400 dark:text-gray-600 dark:border-gray-600'
+                : 'border-gray-300 text-base-content dark:border-gray-700 dark:text-gray-100'
+              }`}
             required
             disabled={isPurchaseDisabled}
           />
@@ -189,11 +199,10 @@ const FoodPurchase = () => {
           type="submit"
           disabled={isPurchaseDisabled}
           className={`w-full py-3 rounded-lg font-bold transition
-                      ${
-                        isPurchaseDisabled
-                          ? 'bg-gray-400 cursor-not-allowed text-gray-700 dark:text-gray-400'
-                          : 'bg-green-600 hover:bg-green-700 text-white'
-                      }`}
+                      ${isPurchaseDisabled
+              ? 'bg-gray-400 cursor-not-allowed text-gray-700 dark:text-gray-400'
+              : 'bg-green-600 hover:bg-green-700 text-white'
+            }`}
         >
           Confirm Purchase
         </button>

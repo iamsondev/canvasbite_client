@@ -16,7 +16,7 @@ const Register = () => {
     const email = form.email.value;
     const password = form.password.value;
     const photo = form.photo.value;
-    console.log(name, email, password, photo);
+   
 
     // create user
     createUser(email, password)

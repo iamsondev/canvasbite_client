@@ -33,7 +33,7 @@ const AuthProvider = ({children}) => {
     const unsubscribe = onAuthStateChanged(auth, currentUser => {
       setUser(currentUser)
       setLoading(false);
-      console.log('user in the state change', currentUser)
+      
     })
     return ()=> {
       unsubscribe();

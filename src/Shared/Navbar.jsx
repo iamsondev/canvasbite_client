@@ -27,7 +27,7 @@ const Navbar = () => {
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        console.log('signed out');
+        
       })
       .catch(error => {
         console.log(error);
